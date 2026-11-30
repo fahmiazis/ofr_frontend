@@ -5,6 +5,7 @@ import TableRincian from './tableRincian'
 import moment from 'moment'
 import {connect} from 'react-redux'
 import 'moment/locale/id'
+import { companyName } from '../../helpers/company'
 moment.locale('id')
 
 class FAA extends Component {
@@ -31,7 +32,7 @@ class FAA extends Component {
                 <div className='mb-3'>
                     <div className='titleIkk'>
                         <div>
-                            <div className="uppercase">pt. pinus merah abadi</div>
+                            <div className="uppercase">{companyName(this.props.ikk.detailIkk)}</div>
                             <div className="uppercase">cabang / depo : {detailIkk.length > 0 ? detailIkk[0].area : ''}</div>
                         </div>
                         <div className='secIkk'>

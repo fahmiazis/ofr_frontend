@@ -4,6 +4,8 @@ import {  NavbarBrand, DropdownToggle, DropdownMenu,
     Modal, ModalHeader, ModalBody, Alert, Spinner, UncontrolledDropdown} from 'reactstrap'
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, ToolbarSpacer, FilterField, SearchBox, Pager } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
+import { COMPANY_OPTIONS } from '../../helpers/company'
 import {FaSearch, FaFinanceCircle, FaBars} from 'react-icons/fa'
 import {AiFillCheckCircle, AiOutlineFileExcel, AiOutlineClose} from 'react-icons/ai'
 import depo from '../../redux/actions/depo'
@@ -48,7 +50,8 @@ const financeSchema = Yup.object().shape({
     rom: Yup.string().required(),
     bm: Yup.string().required(),
     nom: Yup.string().required(),
-    rbm: Yup.string().required()
+    rbm: Yup.string().required(),
+    company: Yup.string().oneOf(['PMA', 'RDI']).required()
 });
 
 
@@ -189,7 +192,7 @@ class MasterFinance extends Component {
     DownloadTemplate = () => {
         const workbook = new ExcelJS.Workbook();
         const ws = workbook.addWorksheet('master finance')
-        const header = ['KODE PLANT', 'PROFIT/COST CENTER', 'NAMA AREA', 'REGION', 'INISIAL', 'NO REK SPENDING CARD', 'NO REK ZBA', 'NO REK BANK COLL', 'PAGU IKK', 'SISTEM AREA', 'PIC CONSOLE', 'SPV FINANCE 1', 'SPV FINANCE 2', 'ASST MGR FIN', 'MGR FIN', 'PIC TAX', 'SPV TAX', 'ASMEN TAX', 'MGR TAX', 'AOS', 'ROM', 'BM', 'NOM', 'RBM', 'CHANNEL', 'SPV ARC', 'ROM ARC']
+        const header = ['KODE PLANT', 'PROFIT/COST CENTER', 'NAMA AREA', 'REGION', 'INISIAL', 'NO REK SPENDING CARD', 'NO REK ZBA', 'NO REK BANK COLL', 'PAGU IKK', 'SISTEM AREA', 'PIC CONSOLE', 'SPV FINANCE 1', 'SPV FINANCE 2', 'ASST MGR FIN', 'MGR FIN', 'PIC TAX', 'SPV TAX', 'ASMEN TAX', 'MGR TAX', 'AOS', 'ROM', 'BM', 'NOM', 'RBM', 'CHANNEL', 'SPV ARC', 'ROM ARC', 'COMPANY']
         ws.columns = header.map(item => ({header: item, key: item, width: item.length + 5}))
         workbook.xlsx.writeBuffer().then(function(buffer) {
             fs.saveAs(
@@ -498,7 +501,8 @@ class MasterFinance extends Component {
             {header: 'RBM', key: 'c25'}, 
             {header: 'CHANNEL', key: 'c26'},
             {header: 'SPV ARC', key: 'c27'},
-            {header: 'ROM ARC', key: 'c28'}
+            {header: 'ROM ARC', key: 'c28'},
+            {header: 'COMPANY', key: 'c29'}
         ]
 
         dataDownload.map((item, index) => { return ( ws.addRow(
@@ -529,7 +533,8 @@ class MasterFinance extends Component {
                 c25: item.rbm,
                 c26: item.channel,
                 c27: item.spv_arc,
-                c28: item.rom_arc
+                c28: item.rom_arc,
+                c29: item.company
             }
         )
         ) })
@@ -621,6 +626,7 @@ class MasterFinance extends Component {
                                             onChange={this.onSearch}
                                             onKeyPress={this.onSearch}
                                         />
+                                        <FilterCompany onChange={() => this.getDataCount({limit: this.state.limit, search: this.state.search, page: 1})} />
                                         <ToolbarSpacer />
                                         <FilterField label="Show entries">
                                             <ButtonDropdown className={style.drop} isOpen={dropOpen} toggle={this.dropDown}>
@@ -642,6 +648,7 @@ class MasterFinance extends Component {
                                         <thead>
                                             <tr>
                                                 <th>No</th>
+                                                <th>Company</th>
                                                 <th>Kode Plant</th>
                                                 <th>Profit Center</th>
                                                 <th>Region</th>
@@ -692,6 +699,7 @@ class MasterFinance extends Component {
                                                     {/* Select */}
                                                 </th>
                                                 <th>No</th>
+                                                <th>Company</th>
                                                 <th>Kode Plant</th>
                                                 <th>Profit Center</th>
                                                 <th>Region</th>
@@ -736,6 +744,7 @@ class MasterFinance extends Component {
                                                         />
                                                     </th>
                                                     <th scope="row">{(dataAll.indexOf(item) + (((page.currentPage - 1) * page.limitPerPage) + 1))}</th>
+                                                    <td>{item.company}</td>
                                                     <td>{item.kode_plant}</td>
                                                     <td>{item.profit_center}</td>
                                                     <td>{item.region}</td>
@@ -818,13 +827,35 @@ class MasterFinance extends Component {
                         rbm: '',
                         config_only: '0',
                         spv_arc: '',
-                        rom_arc: ''
+                        rom_arc: '',
+                        company: 'PMA'
                     }}
                     validationSchema={financeSchema}
                     onSubmit={(values) => {this.addFinance(values)}}
                     >
                         {({ handleChange, handleBlur, handleSubmit, values, errors, touched, setFieldValue}) => (
                     <ModalBody>
+                        <div className={style.addModalDepo}>
+                            <text className="col-md-3">
+                                Company
+                            </text>
+                            <div className="col-md-9">
+                                <Input
+                                type="select"
+                                name="company"
+                                value={values.company}
+                                onBlur={handleBlur("company")}
+                                onChange={handleChange("company")}
+                                >
+                                    {COMPANY_OPTIONS.filter(x => x.value !== 'all').map(x => (
+                                        <option key={x.value} value={x.value}>{x.label}</option>
+                                    ))}
+                                </Input>
+                                {errors.company ? (
+                                    <text className={style.txtError}>{errors.company}</text>
+                                ) : null}
+                            </div>
+                        </div>
                         <div className={style.addModalDepo}>
                             <text className="col-md-3">
                                 Kode Plant
@@ -1342,13 +1373,35 @@ class MasterFinance extends Component {
                     rbm: detail.rbm === null ? '' : detail.rbm,
                     config_only: `${detail.config_only || 0}`,
                     spv_arc: detail.spv_arc === null || detail.spv_arc === undefined ? '' : detail.spv_arc,
-                    rom_arc: detail.rom_arc === null || detail.rom_arc === undefined ? '' : detail.rom_arc
+                    rom_arc: detail.rom_arc === null || detail.rom_arc === undefined ? '' : detail.rom_arc,
+                    company: detail.company || 'PMA'
                     }}
                     validationSchema={financeSchema}
                     onSubmit={(values) => {this.editFinance(values, detail.id)}}
                     >
                         {({ handleChange, handleBlur, handleSubmit, values, errors, touched, setFieldValue}) => (
                     <ModalBody>
+                        <div className={style.addModalDepo}>
+                            <text className="col-md-3">
+                                Company
+                            </text>
+                            <div className="col-md-9">
+                                <Input
+                                type="select"
+                                name="company"
+                                value={values.company}
+                                onBlur={handleBlur("company")}
+                                onChange={handleChange("company")}
+                                >
+                                    {COMPANY_OPTIONS.filter(x => x.value !== 'all').map(x => (
+                                        <option key={x.value} value={x.value}>{x.label}</option>
+                                    ))}
+                                </Input>
+                                {errors.company ? (
+                                    <text className={style.txtError}>{errors.company}</text>
+                                ) : null}
+                            </div>
+                        </div>
                         <div className={style.addModalDepo}>
                             <text className="col-md-3">
                                 Kode Plant

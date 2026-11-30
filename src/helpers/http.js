@@ -1,6 +1,7 @@
 // src/helpers/http.js
 import axios from 'axios'
 import store from '../redux/store'
+import { getCompanyFilter } from './company'
 
 const { REACT_APP_BACKEND_URL } = process.env
 
@@ -22,6 +23,9 @@ const instance = axios.create({
 instance.interceptors.request.use((config) => {
   const token = store.getState().auth.token || localStorage.getItem('token')
   if (token) config.headers['Authorization'] = `Bearer ${token}`
+  // filter company halaman transaksi (lihat helpers/company.js)
+  const company = getCompanyFilter()
+  if (company !== 'all') config.headers['X-Company'] = company
   return config
 })
 

@@ -50,6 +50,7 @@ import fs from "file-saver"
 import { MdUpload, MdDownload, MdEditSquare, MdAddCircle, MdDelete } from "react-icons/md";
 import Countdown from 'react-countdown'
 import AreaArc, { isUserArc, getListArea } from '../../components/AreaArc'
+import { companyName } from '../../helpers/company'
 
 const {REACT_APP_BACKEND_URL} = process.env
 const nonObject = 'Non Object PPh'
@@ -5295,7 +5296,7 @@ class CartOps extends Component {
                         <div className='mb-3'>
                             <div className='titleOps'>
                                 <div>
-                                    <div className="uppercase">pt. pinus merah abadi</div>
+                                    <div className="uppercase">{companyName(this.props.finance.dataRek)}</div>
                                     <div className="uppercase">cabang / depo : {dataCart.length > 0 ? dataCart[0].area : ''}</div>
                                 </div>
                                 <div className='secOps'>

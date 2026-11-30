@@ -7,6 +7,7 @@ import {connect} from 'react-redux'
 import style from '../../assets/css/input.module.css'
 import ExcelJS from "exceljs";
 import fs from "file-saver";
+import { rekeningSumber } from '../../helpers/company'
 
 class FormList extends Component {
 
@@ -49,7 +50,7 @@ class FormList extends Component {
         ws.addRow()
         ws.addRow(['', 'NO. TRANSAKSI', `: ${detailOps.length > 0 ? detailOps[0].no_pembayaran : ''}`])
         ws.addRow(['', 'TANGGAL TRANSAKSI', `: ${detailOps.length > 0 ? moment(detailOps[0].tanggal_transfer).format('DD MMMM YYYY') : ''}`])
-        ws.addRow(['', 'SUMBER REKENING', ': 1300015005005 / PT PINUS MERAH ABADI'])
+        ws.addRow(['', 'SUMBER REKENING', `: ${rekeningSumber(this.props.ops.detailOps)}`])
         ws.addRow(['', 'NAMA BANK', ': BANK MANDIRI - BINA CITRA BANDUNG'])
 
         const dataRow = []

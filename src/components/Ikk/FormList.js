@@ -4,6 +4,7 @@ import {  Table, ButtonDropdown, Input, Button, Col,
 import moment from 'moment'
 import {connect} from 'react-redux'
 import style from '../../assets/css/input.module.css'
+import { rekeningSumber } from '../../helpers/company'
 
 class FormList extends Component {
   render() {
@@ -31,7 +32,7 @@ class FormList extends Component {
                 </Row>
                 <Row className="ptStock inputStock">
                     <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                    <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                    <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ikk.detailIkk)} /></Col>
                 </Row>
                 <Row className="ptStock inputStock">
                     <Col md={3} xl={3} sm={3}>nama bank</Col>

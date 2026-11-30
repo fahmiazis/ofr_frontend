@@ -43,6 +43,7 @@ import email from '../../redux/actions/email'
 import Email from '../../components/Ikk/Email'
 import NumberInput from '../../components/NumberInput'
 import Countdown from 'react-countdown'
+import { companyName } from '../../helpers/company'
 const {REACT_APP_BACKEND_URL} = process.env
 const nonObject = 'Non Object PPh'
 const nonPph = 'Non PPh'
@@ -3576,7 +3577,7 @@ class CartIkk extends Component {
                         <div className='mb-3'>
                             <div className='titleIkk'>
                                 <div>
-                                    <div className="uppercase">pt. pinus merah abadi</div>
+                                    <div className="uppercase">{companyName(this.props.finance.dataRek)}</div>
                                     <div className="uppercase">cabang / depo : {dataCart.length > 0 ? dataCart[0].area : ''}</div>
                                 </div>
                                 <div className='secIkk'>

@@ -15,6 +15,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, ToolbarSpacer, FilterField, SearchBox, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import placeholder from  "../../assets/img/placeholder.png"
 import user from '../../redux/actions/user'
 import coa from '../../redux/actions/coa'
@@ -47,6 +48,7 @@ import tarif from '../../redux/actions/tarif'
 import taxcode from '../../redux/actions/taxcode'
 import kliring from '../../redux/actions/kliring'
 import Select from 'react-select'
+import { rekeningSumber } from '../../helpers/company'
 const {REACT_APP_BACKEND_URL} = process.env
 
 const opsSchema = Yup.object().shape({
@@ -1414,6 +1416,7 @@ class AjuanBayarOps extends Component {
                                         onChange={this.onSearch}
                                         onKeyPress={this.onSearch}
                                     />
+                                    <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                     <FilterField label="Vendor" wide>
                                         <Select
                                             className={style.filter}
@@ -1860,7 +1863,7 @@ class AjuanBayarOps extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ops.detailOps)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1967,7 +1970,7 @@ class AjuanBayarOps extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ops.detailOps)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>

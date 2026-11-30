@@ -16,6 +16,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, SearchBox, FilterField, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import placeholder from  "../../assets/img/placeholder.png"
 import user from '../../redux/actions/user'
 import {connect} from 'react-redux'
@@ -1407,6 +1408,7 @@ class VerifKasbon extends Component {
                                     onChange={this.onSearch}
                                     onKeyPress={this.onSearch}
                                 />
+                                <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                 <FilterField label="Status">
                                     <Input className={style.filter} type="select" value={this.state.filter} onChange={e => this.changeFilter(e.target.value)}>
                                         <option value="all">All</option>

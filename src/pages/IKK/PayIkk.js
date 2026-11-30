@@ -15,6 +15,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, FilterField, SearchBox, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import placeholder from  "../../assets/img/placeholder.png"
 import user from '../../redux/actions/user'
 import {connect} from 'react-redux'
@@ -44,6 +45,7 @@ import fs from "file-saver";
 import { CSVLink } from "react-csv";
 import JSZip from 'jszip'
 import { saveAs } from 'file-saver'
+import { companyInfo, rekeningSumber } from '../../helpers/company'
 const {REACT_APP_BACKEND_URL} = process.env
 
 const ikkSchema = Yup.object().shape({
@@ -1156,7 +1158,7 @@ class AjuanBayarIkk extends Component {
         ws.columns = [
             {header: 'P', key: 'c1'},
             {header: moment().format('YYYYMMDD'), key: 'c2'}, 
-            {header: "1300015005005", key: 'c3'},
+            {header: companyInfo(this.props.ikk.detailIkk).rekening, key: 'c3'},
             {header: detailIkk.length, key: 'c4'},
             {header: nilai, key: 'c5'},
             {header: '', key: 'c6'},
@@ -1271,7 +1273,7 @@ class AjuanBayarIkk extends Component {
             return accumulator + parseInt(object.nilai_ajuan);
         }, 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
         const tempData = [
-            ["P", moment().format('YYYYMMDD'), "1300015005005", detailIkk.length, nilai, "", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", ""]
+            ["P", moment().format('YYYYMMDD'), companyInfo(this.props.ikk.detailIkk).rekening, detailIkk.length, nilai, "", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", ""]
         ]
         for (let i = 0; i < detailIkk.length; i++) {
             const item = detailIkk[i]
@@ -1427,6 +1429,7 @@ class AjuanBayarIkk extends Component {
                                         onChange={this.onSearch}
                                         onKeyPress={this.onSearch}
                                     />
+                                    <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                     <FilterField label="Status">
                                         <Input className={style.filter} type="select" value={this.state.filter} onChange={e => this.changeFilter(e.target.value)}>
                                             <option value='ready'>Siap Bayar</option>
@@ -1652,7 +1655,7 @@ class AjuanBayarIkk extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ikk.detailIkk)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1734,7 +1737,7 @@ class AjuanBayarIkk extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ikk.detailIkk)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1936,7 +1939,7 @@ class AjuanBayarIkk extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.ikk.detailIkk)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -2004,7 +2007,7 @@ class AjuanBayarIkk extends Component {
                                     <tr>
                                         <th>P</th>
                                         <th className='tabRep'>{moment().format('YYYYMMDD')}</th>
-                                        <th className='tabRep'>1300015005005</th>
+                                        <th className='tabRep'>{companyInfo(this.props.ikk.detailIkk).rekening}</th>
                                         <th >{detailIkk.length}</th>
                                         <th >
                                             {detailIkk.reduce((accumulator, object) => {

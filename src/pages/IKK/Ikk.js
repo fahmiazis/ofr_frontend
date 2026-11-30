@@ -17,6 +17,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, FilterField, SearchBox, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import user from '../../redux/actions/user'
 import {connect} from 'react-redux'
 import moment from 'moment'
@@ -1451,6 +1452,7 @@ class IKK extends Component {
                                         onChange={this.onSearch}
                                         onKeyPress={this.onSearch}
                                     />
+                                    <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                     <FilterField label="Status">
                                         {level === '5' || level === '6' ? (
                                             <Input className={style.filter} type="select" value={filter} onChange={e => this.changeFilter(e.target.value)}>

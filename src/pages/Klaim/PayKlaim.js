@@ -15,6 +15,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, ToolbarSpacer, FilterField, SearchBox, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import placeholder from  "../../assets/img/placeholder.png"
 import user from '../../redux/actions/user'
 import {connect} from 'react-redux'
@@ -42,6 +43,7 @@ import Email from '../../components/Klaim/Email'
 import ExcelJS from "exceljs";
 import fs from "file-saver";
 import { CSVLink } from "react-csv";
+import { companyInfo, rekeningSumber } from '../../helpers/company'
 const {REACT_APP_BACKEND_URL} = process.env
 
 const klaimSchema = Yup.object().shape({
@@ -1121,7 +1123,7 @@ class AjuanBayarKlaim extends Component {
         ws.columns = [
             {header: 'P', key: 'c1'},
             {header: moment().format('YYYYMMDD'), key: 'c2'}, 
-            {header: "1300015005005", key: 'c3'},
+            {header: companyInfo(this.props.klaim.detailKlaim).rekening, key: 'c3'},
             {header: detailKlaim.length, key: 'c4'},
             {header: nilai, key: 'c5'},
             {header: '', key: 'c6'},
@@ -1242,7 +1244,7 @@ class AjuanBayarKlaim extends Component {
             return accumulator + parseInt(object.nominal);
         }, 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
         const tempData = [
-            ["P", moment().format('YYYYMMDD'), "1300015005005", detailKlaim.length, nilai, "", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", ""]
+            ["P", moment().format('YYYYMMDD'), companyInfo(this.props.klaim.detailKlaim).rekening, detailKlaim.length, nilai, "", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", "", "","", "", "", ""]
         ]
         for (let i = 0; i < detailKlaim.length; i++) {
             const item = detailKlaim[i]
@@ -1397,6 +1399,7 @@ class AjuanBayarKlaim extends Component {
                                         onChange={this.onSearch}
                                         onKeyPress={this.onSearch}
                                     />
+                                    <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                     <FilterField label="Filter">
                                         <Input className={style.filter} type="select" value={this.state.filter} onChange={e => this.changeFilter(e.target.value)}>
                                             <option value='ready'>Siap Bayar</option>
@@ -1638,7 +1641,7 @@ class AjuanBayarKlaim extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.klaim.detailKlaim)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1720,7 +1723,7 @@ class AjuanBayarKlaim extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.klaim.detailKlaim)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1924,7 +1927,7 @@ class AjuanBayarKlaim extends Component {
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>sumber rekening</Col>
-                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value="1300015005005 / PT PINUS MERAH ABADI" /></Col>
+                                <Col md={4} xl={4} sm={4} className="inputStock">:<Input disabled className="ml-3" value={rekeningSumber(this.props.klaim.detailKlaim)} /></Col>
                             </Row>
                             <Row className="ptStock inputStock">
                                 <Col md={3} xl={3} sm={3}>nama bank</Col>
@@ -1992,7 +1995,7 @@ class AjuanBayarKlaim extends Component {
                                     <tr>
                                         <th>P</th>
                                         <th className='tabRep'>{moment().format('YYYYMMDD')}</th>
-                                        <th className='tabRep'>1300015005005</th>
+                                        <th className='tabRep'>{companyInfo(this.props.klaim.detailKlaim).rekening}</th>
                                         <th >{detailKlaim.length}</th>
                                         <th >
                                             {detailKlaim.reduce((accumulator, object) => {

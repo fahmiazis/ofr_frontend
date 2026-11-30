@@ -16,6 +16,7 @@ import MaterialTitlePanel from "../../components/material_title_panel"
 import SidebarContent from "../../components/sidebar_content"
 import style from '../../assets/css/input.module.css'
 import { PageCard, Toolbar, ToolbarSpacer, FilterField, SearchBox, Pager, RangeSep } from '../../components/ui/Page'
+import FilterCompany from '../../components/FilterCompany'
 import placeholder from  "../../assets/img/placeholder.png"
 import user from '../../redux/actions/user'
 import {connect} from 'react-redux'
@@ -51,6 +52,7 @@ import { saveAs } from 'file-saver'
 import Select from 'react-select'
 import { CiCirclePlus, CiEdit } from "react-icons/ci";
 import { MdUpload, MdDownload, MdEditSquare, MdAddCircle, MdDelete } from "react-icons/md";
+import { companyInfo } from '../../helpers/company'
 const cekCoa = 'mr p'
 const cekCoa2 = 'p'
 const {REACT_APP_BACKEND_URL} = process.env
@@ -1510,7 +1512,7 @@ class VerifKlaim extends Component {
                 {
                     c1: index + 1,
                     c2: item.no_transaksi,
-                    c3: "Pinus Merah Abadi, PT",
+                    c3: `${companyInfo(item).name.replace(/^PT /, '')}, PT`,
                     c4: item.depo.area,
                     c5: item.depo !== null ? item.depo.channel : '',
                     c6: item.nama_program,
@@ -1663,6 +1665,7 @@ class VerifKlaim extends Component {
                                         onChange={this.onSearch}
                                         onKeyPress={this.onSearch}
                                     />
+                                    <FilterCompany onChange={() => this.changeFilter(this.state.filter)} />
                                     <FilterField label="Filter">
                                         <Input className={style.filter} type="select" value={this.state.filter} onChange={e => this.changeFilter(e.target.value)}>
                                             <option value="all">All</option>

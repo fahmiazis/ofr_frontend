@@ -17,6 +17,7 @@ import MaterialTitlePanel from "../components/material_title_panel"
 import SidebarContent from "../components/sidebar_content"
 import style from '../assets/css/input.module.css'
 import { PageCard, Toolbar, FilterField, SearchBox, RangeSep } from '../components/ui/Page'
+import FilterCompany from '../components/FilterCompany'
 import placeholder from  "../assets/img/placeholder.png"
 import user from '../redux/actions/user'
 import {connect} from 'react-redux'
@@ -719,6 +720,15 @@ class Klaim extends Component {
                 this.setState({depoIkk: finDepo})
             }
         }
+    }
+
+    // filter company berlaku untuk semua kartu di dashboard
+    changeCompany = () => {
+        const { filter, filterOps, filterKasbon, filterIkk } = this.state
+        this.changeFilterKlaim(filter)
+        this.changeFilterOps(filterOps)
+        this.changeFilterKasbon(filterKasbon)
+        this.changeFilterIkk(filterIkk)
     }
 
     getDataKlaim = async (value) => {
@@ -1545,6 +1555,7 @@ class Klaim extends Component {
                             </Alert> */}
                             <div className={style.headMaster}>
                                 <div className={style.titleDashboard}>Dashboard</div>
+                                <FilterCompany className="ml-4" onChange={this.changeCompany} />
                             </div>
                             <PageCard
                                 title={<span style={{cursor: 'pointer'}} onClick={() => this.goRoute('navklaim')}>Klaim</span>}
